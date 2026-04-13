@@ -1,0 +1,22 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: service-c
+
+simulation:
+  service-name: ${SERVICE_NAME:service-c}
+  base-latency-ms: ${BASE_LATENCY_MS:55}
+  jitter-ms: ${JITTER_MS:45}
+  error-rate: ${ERROR_RATE:0.05}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true

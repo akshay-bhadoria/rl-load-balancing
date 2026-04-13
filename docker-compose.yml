@@ -1,0 +1,86 @@
+services:
+  rl-agent:
+    build: ./rl-agent
+    ports:
+      - "8000:8000"
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    environment:
+      RL_AGENT_URL: http://rl-agent:8000
+      ROUTING_STRATEGY: rl
+      SERVICE_A_URL: http://service-a:8081
+      SERVICE_B_URL: http://service-b:8082
+      SERVICE_C_URL: http://service-c:8083
+      METRICS_LOG_PATH: /tmp/rl-load-balancing/gateway-metrics.csv
+    depends_on:
+      - rl-agent
+      - service-a
+      - service-b
+      - service-c
+    ports:
+      - "8080:8080"
+
+  service-a:
+    build:
+      context: .
+      dockerfile: service-a/Dockerfile
+    environment:
+      BASE_LATENCY_MS: 25
+      JITTER_MS: 20
+      ERROR_RATE: 0.01
+    ports:
+      - "8081:8081"
+
+  service-b:
+    build:
+      context: .
+      dockerfile: service-b/Dockerfile
+    environment:
+      BASE_LATENCY_MS: 40
+      JITTER_MS: 25
+      ERROR_RATE: 0.03
+    ports:
+      - "8082:8082"
+
+  service-c:
+    build:
+      context: .
+      dockerfile: service-c/Dockerfile
+    environment:
+      BASE_LATENCY_MS: 60
+      JITTER_MS: 50
+      ERROR_RATE: 0.05
+    ports:
+      - "8083:8083"
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+    volumes:
+      - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - gateway
+      - service-a
+      - service-b
+      - service-c
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:12.1.1
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_PATHS_PROVISIONING: /etc/grafana/provisioning
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    ports:
+      - "3000:3000"

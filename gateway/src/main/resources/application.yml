@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+
+routing:
+  default-strategy: ${ROUTING_STRATEGY:rl}
+  rl-agent-url: ${RL_AGENT_URL:http://localhost:8000}
+  metrics-log-path: ${METRICS_LOG_PATH:/tmp/rl-load-balancing/gateway-metrics.csv}
+  services:
+    - name: service-a
+      base-url: ${SERVICE_A_URL:http://localhost:8081}
+    - name: service-b
+      base-url: ${SERVICE_B_URL:http://localhost:8082}
+    - name: service-c
+      base-url: ${SERVICE_C_URL:http://localhost:8083}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true

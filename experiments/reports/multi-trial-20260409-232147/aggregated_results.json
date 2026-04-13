@@ -1,0 +1,530 @@
+{
+  "normal": {
+    "trial_count": 20,
+    "failed_trial_count": 0,
+    "seed": 42,
+    "trial_timings_seconds": [
+      38.1,
+      34.0,
+      32.7,
+      35.4,
+      37.8,
+      35.7,
+      35.9,
+      33.0,
+      33.1,
+      35.4,
+      35.6,
+      40.2,
+      34.2,
+      34.1,
+      35.7,
+      34.1,
+      33.8,
+      33.9,
+      34.5,
+      35.9
+    ],
+    "strategies": {
+      "round-robin": {
+        "avg_latency": {
+          "mean": 61.63,
+          "std": 1.15,
+          "ci95_low": 61.12,
+          "ci95_high": 62.13,
+          "n": 20
+        },
+        "p95_latency": {
+          "mean": 107.15,
+          "std": 1.31,
+          "ci95_low": 106.58,
+          "ci95_high": 107.72,
+          "n": 20
+        },
+        "throughput": {
+          "mean": 208.43,
+          "std": 9.43,
+          "ci95_low": 204.3,
+          "ci95_high": 212.57,
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 96.95,
+          "std": 0.44,
+          "ci95_low": 96.76,
+          "ci95_high": 97.15,
+          "n": 20
+        },
+        "failures": {
+          "mean": 30.45,
+          "std": 4.43,
+          "ci95_low": 28.51,
+          "ci95_high": 32.39,
+          "n": 20
+        },
+        "service_selection": {
+          "service-a": {
+            "mean_pct": 33.4,
+            "std_pct": 0.0
+          },
+          "service-b": {
+            "mean_pct": 33.3,
+            "std_pct": 0.0
+          },
+          "service-c": {
+            "mean_pct": 33.3,
+            "std_pct": 0.0
+          }
+        }
+      },
+      "least-connections": {
+        "avg_latency": {
+          "mean": 55.37,
+          "std": 1.55,
+          "ci95_low": 54.69,
+          "ci95_high": 56.05,
+          "n": 20
+        },
+        "p95_latency": {
+          "mean": 103.25,
+          "std": 2.15,
+          "ci95_low": 102.31,
+          "ci95_high": 104.19,
+          "n": 20
+        },
+        "throughput": {
+          "mean": 219.12,
+          "std": 15.89,
+          "ci95_low": 212.16,
+          "ci95_high": 226.08,
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 97.89,
+          "std": 0.43,
+          "ci95_low": 97.69,
+          "ci95_high": 98.08,
+          "n": 20
+        },
+        "failures": {
+          "mean": 21.15,
+          "std": 4.34,
+          "ci95_low": 19.25,
+          "ci95_high": 23.05,
+          "n": 20
+        },
+        "service_selection": {
+          "service-a": {
+            "mean_pct": 47.9,
+            "std_pct": 0.6
+          },
+          "service-b": {
+            "mean_pct": 31.6,
+            "std_pct": 0.4
+          },
+          "service-c": {
+            "mean_pct": 20.5,
+            "std_pct": 0.4
+          }
+        }
+      },
+      "rl": {
+        "avg_latency": {
+          "mean": 42.63,
+          "std": 2.25,
+          "ci95_low": 41.65,
+          "ci95_high": 43.62,
+          "n": 20
+        },
+        "p95_latency": {
+          "mean": 68.9,
+          "std": 6.85,
+          "ci95_low": 65.9,
+          "ci95_high": 71.9,
+          "n": 20
+        },
+        "throughput": {
+          "mean": 205.74,
+          "std": 25.69,
+          "ci95_low": 194.48,
+          "ci95_high": 216.99,
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 98.91,
+          "std": 0.34,
+          "ci95_low": 98.76,
+          "ci95_high": 99.06,
+          "n": 20
+        },
+        "failures": {
+          "mean": 10.9,
+          "std": 3.43,
+          "ci95_low": 9.4,
+          "ci95_high": 12.4,
+          "n": 20
+        },
+        "service_selection": {
+          "service-a": {
+            "mean_pct": 89.7,
+            "std_pct": 2.1
+          },
+          "service-b": {
+            "mean_pct": 6.1,
+            "std_pct": 1.8
+          },
+          "service-c": {
+            "mean_pct": 4.2,
+            "std_pct": 0.8
+          }
+        }
+      }
+    },
+    "significance_tests": {
+      "avg_latency": {
+        "round-robin vs least-connections": {
+          "t_statistic": 14.4903,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        },
+        "round-robin vs rl": {
+          "t_statistic": 33.6908,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        },
+        "least-connections vs rl": {
+          "t_statistic": 20.853,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        }
+      },
+      "p95_latency": {
+        "round-robin vs least-connections": {
+          "t_statistic": 6.9314,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        },
+        "round-robin vs rl": {
+          "t_statistic": 24.5248,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        },
+        "least-connections vs rl": {
+          "t_statistic": 21.3947,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        }
+      },
+      "throughput": {
+        "round-robin vs least-connections": {
+          "t_statistic": -2.5865,
+          "p_value": 0.014631,
+          "significant_at_005": true,
+          "significant_at_001": false
+        },
+        "round-robin vs rl": {
+          "t_statistic": 0.4407,
+          "p_value": 0.663338,
+          "significant_at_005": false,
+          "significant_at_001": false
+        },
+        "least-connections vs rl": {
+          "t_statistic": 1.9817,
+          "p_value": 0.056243,
+          "significant_at_005": false,
+          "significant_at_001": false
+        }
+      },
+      "success_rate": {
+        "round-robin vs least-connections": {
+          "t_statistic": -6.703,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        },
+        "round-robin vs rl": {
+          "t_statistic": -15.6006,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        },
+        "least-connections vs rl": {
+          "t_statistic": -8.2799,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        }
+      }
+    }
+  },
+  "degraded": {
+    "trial_count": 20,
+    "failed_trial_count": 0,
+    "seed": 42,
+    "trial_timings_seconds": [
+      144.5,
+      144.6,
+      143.3,
+      142.4,
+      144.7,
+      148.5,
+      145.2,
+      145.0,
+      148.9,
+      144.0,
+      144.1,
+      145.1,
+      143.3,
+      143.5,
+      140.0,
+      144.5,
+      143.2,
+      142.0,
+      141.2,
+      143.1
+    ],
+    "strategies": {
+      "round-robin": {
+        "avg_latency": {
+          "mean": 118.64,
+          "std": 0.35,
+          "ci95_low": 118.49,
+          "ci95_high": 118.79,
+          "n": 20
+        },
+        "p95_latency": {
+          "mean": 234.2,
+          "std": 0.62,
+          "ci95_low": 233.93,
+          "ci95_high": 234.47,
+          "n": 20
+        },
+        "throughput": {
+          "mean": 122.77,
+          "std": 0.82,
+          "ci95_low": 122.41,
+          "ci95_high": 123.13,
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 92.08,
+          "std": 0.34,
+          "ci95_low": 91.93,
+          "ci95_high": 92.23,
+          "n": 20
+        },
+        "failures": {
+          "mean": 396,
+          "std": 17.21,
+          "ci95_low": 388.46,
+          "ci95_high": 403.54,
+          "n": 20
+        },
+        "service_selection": {
+          "service-a": {
+            "mean_pct": 33.3,
+            "std_pct": 0.0
+          },
+          "service-b": {
+            "mean_pct": 33.3,
+            "std_pct": 0.0
+          },
+          "service-c": {
+            "mean_pct": 33.3,
+            "std_pct": 0.0
+          }
+        }
+      },
+      "least-connections": {
+        "avg_latency": {
+          "mean": 92.55,
+          "std": 0.39,
+          "ci95_low": 92.38,
+          "ci95_high": 92.72,
+          "n": 20
+        },
+        "p95_latency": {
+          "mean": 225.8,
+          "std": 1.06,
+          "ci95_low": 225.34,
+          "ci95_high": 226.26,
+          "n": 20
+        },
+        "throughput": {
+          "mean": 153.05,
+          "std": 2.55,
+          "ci95_low": 151.93,
+          "ci95_high": 154.17,
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 94.39,
+          "std": 0.34,
+          "ci95_low": 94.24,
+          "ci95_high": 94.54,
+          "n": 20
+        },
+        "failures": {
+          "mean": 280.45,
+          "std": 17.06,
+          "ci95_low": 272.98,
+          "ci95_high": 287.92,
+          "n": 20
+        },
+        "service_selection": {
+          "service-a": {
+            "mean_pct": 17.0,
+            "std_pct": 0.1
+          },
+          "service-b": {
+            "mean_pct": 50.7,
+            "std_pct": 0.2
+          },
+          "service-c": {
+            "mean_pct": 32.3,
+            "std_pct": 0.1
+          }
+        }
+      },
+      "rl": {
+        "avg_latency": {
+          "mean": 61.91,
+          "std": 0.46,
+          "ci95_low": 61.71,
+          "ci95_high": 62.11,
+          "n": 20
+        },
+        "p95_latency": {
+          "mean": 96.1,
+          "std": 4.89,
+          "ci95_low": 93.96,
+          "ci95_high": 98.24,
+          "n": 20
+        },
+        "throughput": {
+          "mean": 195.27,
+          "std": 6.21,
+          "ci95_low": 192.55,
+          "ci95_high": 197.99,
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 96.31,
+          "std": 0.25,
+          "ci95_low": 96.2,
+          "ci95_high": 96.43,
+          "n": 20
+        },
+        "failures": {
+          "mean": 184.3,
+          "std": 12.73,
+          "ci95_low": 178.72,
+          "ci95_high": 189.88,
+          "n": 20
+        },
+        "service_selection": {
+          "service-a": {
+            "mean_pct": 3.8,
+            "std_pct": 0.2
+          },
+          "service-b": {
+            "mean_pct": 92.8,
+            "std_pct": 0.4
+          },
+          "service-c": {
+            "mean_pct": 3.4,
+            "std_pct": 0.2
+          }
+        }
+      }
+    },
+    "significance_tests": {
+      "avg_latency": {
+        "round-robin vs least-connections": {
+          "t_statistic": 224.9183,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        },
+        "round-robin vs rl": {
+          "t_statistic": 439.1604,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        },
+        "least-connections vs rl": {
+          "t_statistic": 227.4932,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        }
+      },
+      "p95_latency": {
+        "round-robin vs least-connections": {
+          "t_statistic": 30.7264,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        },
+        "round-robin vs rl": {
+          "t_statistic": 125.3819,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        },
+        "least-connections vs rl": {
+          "t_statistic": 116.0072,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        }
+      },
+      "throughput": {
+        "round-robin vs least-connections": {
+          "t_statistic": -50.5174,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        },
+        "round-robin vs rl": {
+          "t_statistic": -51.7895,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        },
+        "least-connections vs rl": {
+          "t_statistic": -28.1347,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        }
+      },
+      "success_rate": {
+        "round-robin vs least-connections": {
+          "t_statistic": -21.3288,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        },
+        "round-robin vs rl": {
+          "t_statistic": -44.2281,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        },
+        "least-connections vs rl": {
+          "t_statistic": -20.2028,
+          "p_value": 0.0,
+          "significant_at_005": true,
+          "significant_at_001": true
+        }
+      }
+    }
+  }
+}

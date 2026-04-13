@@ -1,0 +1,22 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: service-b
+
+simulation:
+  service-name: ${SERVICE_NAME:service-b}
+  base-latency-ms: ${BASE_LATENCY_MS:35}
+  jitter-ms: ${JITTER_MS:30}
+  error-rate: ${ERROR_RATE:0.02}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true

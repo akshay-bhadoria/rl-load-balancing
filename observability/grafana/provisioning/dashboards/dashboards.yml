@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: rl-load-balancing
+    orgId: 1
+    folder: RL Load Balancing
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /var/lib/grafana/dashboards

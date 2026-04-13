@@ -1,0 +1,6 @@
+services:
+  service-a:
+    environment:
+      BASE_LATENCY_MS: 180
+      JITTER_MS: 60
+      ERROR_RATE: 0.15
